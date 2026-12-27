@@ -1,51 +1,61 @@
-<!doctype html>
-<html lang="tr">
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Apex Racing 1</title>
-  <style>
-    *{box-sizing:border-box;margin:0;padding:0}
-    body{font-family:Arial,Helvetica,sans-serif;background:#111318;color:#fff;padding:32px 16px}
-    .wrap{max-width:720px;margin:0 auto}
-    .hero{background:#1b1f27;border:1px solid #2d3340;border-radius:16px;padding:28px;margin-bottom:20px}
-    h1{font-size:36px;margin-bottom:8px}
-    p{color:#c9d1d9;line-height:1.5}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
-    .card{background:#1b1f27;border:1px solid #2d3340;border-radius:16px;padding:24px}
-    .card h2{font-size:22px;margin-bottom:6px}
-    .meta{color:#9da7b3;font-size:14px;margin-bottom:16px}
-    .btn{display:block;text-align:center;text-decoration:none;font-weight:700;padding:14px 16px;border-radius:10px}
-    .win{background:#ff2e4c;color:#fff}
-    .apk{background:#ff7a00;color:#fff}
-    .foot{margin-top:20px;color:#8b949e;font-size:13px;text-align:center}
-    .foot a{color:#c9d1d9}
-  </style>
-</head>
-<body>
-  <div class="wrap">
-    <div class="hero">
-      <h1>Apex Racing 1</h1>
-      <p>Resmi indirme sayfası. Platformunu seç ve doğrudan indir.</p>
-    </div>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex Racing 1 | Resmi İndirme Sitesi</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Teko (Yarış/Başlık) ve Inter (Okunabilirlik) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Teko:wght@500;600;700&display=swap" rel="stylesheet">
 
-    <div class="grid">
-      <div class="card">
-        <h2>Windows (.zip)</h2>
-        <div class="meta">Sürüm 1.2.0 • ~210 MB</div>
-        <a class="btn win" href="https://github.com/Fofric837/Apex-racing-download/releases/download/1.2.0/Apex.Racing.1.Windows.zip">Windows İndir</a>
-      </div>
+    <!-- Tailwind Özel Renk ve Font Ayarları -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        racing: ['Teko', 'sans-serif'],
+                    },
+                    colors: {
+                        apex: {
+                            dark: '#09090b',
+                            card: '#121216',
+                            red: '#ff1e42',
+                            orange: '#ff5e00',
+                        }
+                    },
+                    animation: {
+                        'speed-line': 'speedLine 2.5s linear infinite',
+                        'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        speedLine: {
+                            '0%': { transform: 'translateX(-100%)', opacity: '0' },
+                            '50%': { opacity: '0.8' },
+                            '100%': { transform: 'translateX(200%)', opacity: '0' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { opacity: '0.4', transform: 'scale(1)' },
+                            '50%': { opacity: '0.7', transform: 'scale(1.05)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
 
-      <div class="card">
-        <h2>Android (.apk)</h2>
-        <div class="meta">Sürüm 1.2 • ~21 MB</div>
-        <a class="btn apk" href="https://github.com/Fofric837/Apex-racing-download/releases/download/1.2/Apex.Racing.Mobile.apk">Android İndir</a>
-      </div>
-    </div>
+    <style>
+        body {
+            background-color: #09090b;
+            color: #f4f4f5;
+            overflow-x: hidden;
+        }
 
-    <div class="foot">
-      <a href="https://github.com/Fofric837/Apex-racing-download">GitHub Release Sayfası</a>
-    </div>
-  </div>
-</body>
-</html>
+        /* Neon Kırmızı-Turuncu Metin Efekti */
+        .text-
