@@ -4,58 +4,207 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Apex Racing 1 | Resmi İndirme Sitesi</title>
-    
-    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Google Fonts: Teko (Yarış/Başlık) ve Inter (Okunabilirlik) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Teko:wght@500;600;700&display=swap" rel="stylesheet">
-
-    <!-- Tailwind Özel Renk ve Font Ayarları -->
     <script>
         tailwind.config = {
             theme: {
                 extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        racing: ['Teko', 'sans-serif'],
-                    },
-                    colors: {
-                        apex: {
-                            dark: '#09090b',
-                            card: '#121216',
-                            red: '#ff1e42',
-                            orange: '#ff5e00',
-                        }
-                    },
-                    animation: {
-                        'speed-line': 'speedLine 2.5s linear infinite',
-                        'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
-                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'], racing: ['Teko', 'sans-serif'] },
+                    colors: { apex: { dark: '#09090b', card: '#121216', red: '#ff1e42', orange: '#ff5e00' } },
+                    animation: { 'speed-line': 'speedLine 2.5s linear infinite', 'pulse-glow': 'pulseGlow 3s ease-in-out infinite' },
                     keyframes: {
-                        speedLine: {
-                            '0%': { transform: 'translateX(-100%)', opacity: '0' },
-                            '50%': { opacity: '0.8' },
-                            '100%': { transform: 'translateX(200%)', opacity: '0' },
-                        },
-                        pulseGlow: {
-                            '0%, 100%': { opacity: '0.4', transform: 'scale(1)' },
-                            '50%': { opacity: '0.7', transform: 'scale(1.05)' },
-                        }
+                        speedLine: { '0%': { transform: 'translateX(-100%)', opacity: '0' }, '50%': { opacity: '0.8' }, '100%': { transform: 'translateX(200%)', opacity: '0' } },
+                        pulseGlow: { '0%, 100%': { opacity: '0.4', transform: 'scale(1)' }, '50%': { opacity: '0.7', transform: 'scale(1.05)' } }
                     }
                 }
             }
         }
     </script>
-
     <style>
-        body {
-            background-color: #09090b;
-            color: #f4f4f5;
-            overflow-x: hidden;
-        }
+        body { background-color: #09090b; color: #f4f4f5; overflow-x: hidden; }
+        .text-gradient { background: linear-gradient(90deg, #ff1e42, #ff5e00); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .neon-border:hover { border-color: #ff1e42; box-shadow: 0 0 25px rgba(255, 30, 66, 0.25); }
+        .bg-grid { background-image: linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px); background-size: 40px 40px; }
+        .speed-lines-container { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+        .speed-line { position: absolute; height: 2px; background: linear-gradient(90deg, transparent, #ff1e42, #ff5e00, transparent); opacity: 0; }
+    </style>
+</head>
+<body class="bg-grid antialiased selection:bg-apex-red selection:text-white">
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-apex-card border border-apex-red/50 text-white px-5 py-3 rounded-xl shadow-2xl shadow-apex-red/20 flex items-center gap-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-apex-red animate-pulse"></span>
+            <p id="toast-message" class="text-sm font-medium">İndirme bağlantısı hazırlanıyor...</p>
+        </div>
+    </div>
 
-        /* Neon Kırmızı-Turuncu Metin Efekti */
-        .text-
+    <header class="fixed top-0 left-0 right-0 z-40 bg-apex-dark/80 backdrop-blur-md border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="#ana-sayfa" class="flex items-center gap-2 group">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-apex-red to-apex-orange flex items-center justify-center shadow-lg shadow-apex-red/30 group-hover:scale-105 transition-transform">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+                    </div>
+                    <span class="font-racing text-3xl tracking-wider uppercase text-white">APEX <span class="text-gradient">RACING 1</span></span>
+                </a>
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#ana-sayfa" class="text-sm font-medium text-zinc-300 hover:text-white transition-colors">Ana Sayfa</a>
+                    <a href="#ozellikler" class="text-sm font-medium text-zinc-300 hover:text-white transition-colors">Özellikler</a>
+                    <a href="#indir" class="px-5 py-2.5 rounded-lg bg-gradient-to-r from-apex-red to-apex-orange text-white text-sm font-semibold shadow-lg shadow-apex-red/25 hover:shadow-apex-red/40 hover:scale-105 transition-all">İndir</a>
+                </nav>
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-zinc-300 hover:text-white hover:bg-white/5 transition-colors" aria-label="Menüyü Aç">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-apex-card border-b border-white/10 px-4 pt-2 pb-4 space-y-2">
+            <a href="#ana-sayfa" class="block px-3 py-2.5 rounded-lg text-base font-medium text-zinc-200 hover:bg-white/5 hover:text-white">Ana Sayfa</a>
+            <a href="#ozellikler" class="block px-3 py-2.5 rounded-lg text-base font-medium text-zinc-200 hover:bg-white/5 hover:text-white">Özellikler</a>
+            <a href="#indir" class="block px-3 py-2.5 rounded-lg text-base font-semibold text-center bg-gradient-to-r from-apex-red to-apex-orange text-white mt-2">Hemen İndir</a>
+        </div>
+    </header>
+
+    <section id="ana-sayfa" class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-apex-red/20 rounded-full blur-[120px] animate-pulse-glow pointer-events-none"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-apex-orange/15 rounded-full blur-[120px] animate-pulse-glow pointer-events-none" style="animation-delay: 1.5s;"></div>
+        <div class="speed-lines-container">
+            <div class="speed-line w-64 top-[20%] left-0 animate-speed-line" style="animation-delay: 0s;"></div>
+            <div class="speed-line w-96 top-[45%] left-0 animate-speed-line" style="animation-delay: 0.8s;"></div>
+            <div class="speed-line w-72 top-[70%] left-0 animate-speed-line" style="animation-delay: 1.6s;"></div>
+            <div class="speed-line w-56 top-[85%] left-0 animate-speed-line" style="animation-delay: 2.1s;"></div>
+        </div>
+        <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 mb-8 backdrop-blur-sm">
+                <span class="w-2 h-2 rounded-full bg-apex-red animate-pulse"></span>
+                <span class="text-xs sm:text-sm font-medium tracking-wide text-zinc-300 uppercase">v1.2 Yayında • Windows &amp; Android</span>
+            </div>
+            <h1 class="font-racing text-6xl sm:text-7xl md:text-8xl lg:text-9xl uppercase tracking-tight leading-none mb-6">
+                SINIRLARI ZORLA.<br><span class="text-gradient">ASFALTA HÜKMET.</span>
+            </h1>
+            <p class="max-w-2xl mx-auto text-base sm:text-lg md:text-xl text-zinc-400 mb-10 leading-relaxed">
+                <strong class="text-white font-semibold">Apex Racing 1</strong> ile yüksek hızın, gerçekçi motosiklet fiziğinin ve saf adrenalinin tadını çıkar. Virajları en keskin açıyla al, oyunun zevkini çıkar.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#indir" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-apex-red to-apex-orange text-white font-bold text-lg shadow-xl shadow-apex-red/25 hover:shadow-apex-red/45 hover:-translate-y-1 transition-all flex items-center justify-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+                    Ücretsiz İndir
+                </a>
+                <a href="#ozellikler" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-white/5 border border-white/10 text-white font-semibold text-lg hover:bg-white/10 hover:border-white/20 transition-all">Özellikleri Keşfet</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="ozellikler" class="py-24 relative z-10 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="font-racing text-4xl sm:text-5xl md:text-6xl uppercase tracking-wide mb-4">OYUN <span class="text-gradient">ÖZELLİKLERİ</span></h2>
+                <p class="text-zinc-400 text-base sm:text-lg">Gerçek bir yarış deneyimi için her detayı özenle tasarlandı.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-apex-card border border-white/5 rounded-2xl p-6 neon-border transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-xl bg-apex-red/10 text-apex-red flex items-center justify-center mb-5 group-hover:scale-110 transition-transform"><svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg></div>
+                    <h3 class="text-xl font-bold text-white mb-2">Gerçekçi Fizik Motoru</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed">Ağırlık transferi, fren mesafesi ve lastik tutuşu ile gerçeğe en yakın motosiklet sürüş hissiyatı.</p>
+                </div>
+                <div class="bg-apex-card border border-white/5 rounded-2xl p-6 neon-border transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-xl bg-apex-orange/10 text-apex-orange flex items-center justify-center mb-5 group-hover:scale-110 transition-transform"><svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg></div>
+                    <h3 class="text-xl font-bold text-white mb-2">Çoklu Platform Desteği</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed">İster bilgisayarında Windows (.exe) ile tam ekran oyna, ister Android (.apk) ile her yerde yarış.</p>
+                </div>
+                <div class="bg-apex-card border border-white/5 rounded-2xl p-6 neon-border transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-xl bg-apex-red/10 text-apex-red flex items-center justify-center mb-5 group-hover:scale-110 transition-transform"><svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg></div>
+                    <h3 class="text-xl font-bold text-white mb-2">Yüksek Grafik Kalitesi</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed">Akıcı FPS performansı, dinamik ışıklandırmalar ve detaylı motosiklet modelleriyle görsel şölen.</p>
+                </div>
+                <div class="bg-apex-card border border-white/5 rounded-2xl p-6 neon-border transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-xl bg-apex-orange/10 text-apex-orange flex items-center justify-center mb-5 group-hover:scale-110 transition-transform"><svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9" /></svg></div>
+                    <h3 class="text-xl font-bold text-white mb-2">Farklı Pist ve Motorlar</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed">Birbirinden zorlu virajlara sahip yarış pistleri ve farklı güçlerde süper spor motosiklet seçenekleri.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="indir" class="py-24 relative z-10 border-t border-white/5 bg-gradient-to-b from-apex-dark to-[#0d0d12]">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="font-racing text-4xl sm:text-5xl md:text-6xl uppercase tracking-wide mb-4">OYUNU <span class="text-gradient">İNDİR</span></h2>
+                <p class="text-zinc-400 text-base sm:text-lg">Platformunu seç ve hemen yarışa başla. Kurulum gerektirmez, hızlı ve güvenlidir.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-apex-card border border-white/10 rounded-3xl p-8 flex flex-col justify-between neon-border transition-all duration-300 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-apex-red/10 rounded-full blur-3xl pointer-events-none"></div>
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center text-white">
+                                    <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg>
+                                </div>
+                                <div>
+                                    <h3 class="text-2xl font-bold text-white">Windows</h3>
+                                    <span class="text-xs font-semibold text-apex-red uppercase tracking-wider">PC Sürümü (.zip)</span>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-zinc-300">v1.2.0</span>
+                        </div>
+                        <ul class="space-y-3 text-sm text-zinc-400 mb-8">
+                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-apex-red"></span><span><strong class="text-zinc-200">Dosya Boyutu:</strong> ~210 MB</span></li>
+                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-apex-red"></span><span><strong class="text-zinc-200">İşletim Sistemi:</strong> Windows 10 / 11 (64-bit)</span></li>
+                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-apex-red"></span><span><strong class="text-zinc-200">Gereksinim:</strong> Min. 4 GB RAM, DirectX 11</span></li>
+                        </ul>
+                    </div>
+                    <a href="https://github.com/Fofric837/Apex-racing-download/releases/download/1.2.0/Apex.Racing.1.Windows.zip" onclick="handleDownload(event, 'Windows (.zip)')" class="w-full py-4 px-6 rounded-xl bg-gradient-to-r from-apex-red to-apex-orange text-white font-bold text-center shadow-lg shadow-apex-red/20 hover:shadow-apex-red/40 hover:scale-[1.02] transition-all flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+                        Windows İçin İndir (.zip)
+                    </a>
+                </div>
+
+                <div class="bg-apex-card border border-white/10 rounded-3xl p-8 flex flex-col justify-between neon-border transition-all duration-300 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-apex-orange/10 rounded-full blur-3xl pointer-events-none"></div>
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center text-white">
+                                    <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993.0001.5511-.4482.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993 0 .5511-.4482.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.2439 13.8533 7.8508 12 7.8508s-3.5902.3931-5.1367 1.0989L4.841 5.4467a.4161.4161 0 00-.5677-.1521.4157.4157 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3435-4.1021-2.6892-7.5743-6.1185-9.4396"/></svg>
+                                </div>
+                                <div>
+                                    <h3 class="text-2xl font-bold text-white">Android</h3>
+                                    <span class="text-xs font-semibold text-apex-orange uppercase tracking-wider">Mobil Sürüm (.apk)</span>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-zinc-300">v1.2</span>
+                        </div>
+                        <ul class="space-y-3 text-sm text-zinc-400 mb-8">
+                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-apex-orange"></span><span><strong class="text-zinc-200">Dosya Boyutu:</strong> ~21 MB</span></li>
+                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-apex-orange"></span><span><strong class="text-zinc-200">İşletim Sistemi:</strong> Android 8.0 ve üzeri</span></li>
+                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-apex-orange"></span><span><strong class="text-zinc-200">Gereksinim:</strong> Min. 3 GB RAM, 500 MB Boş Alan</span></li>
+                        </ul>
+                    </div>
+                    <a href="https://github.com/Fofric837/Apex-racing-download/releases/download/1.2/Apex.Racing.Mobile.apk" onclick="handleDownload(event, 'Android (.apk)')" class="w-full py-4 px-6 rounded-xl bg-white/5 border border-apex-orange/50 text-white font-bold text-center hover:bg-gradient-to-r hover:from-apex-orange hover:to-apex-red hover:border-transparent hover:scale-[1.02] transition-all flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+                        Android İçin İndir (.apk)
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="border-t border-white/5 bg-apex-dark py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="text-sm text-zinc-500">© 2026 <span class="text-zinc-300 font-semibold">Apex Racing 1</span>. Tüm hakları saklıdır.</div>
+            <div class="flex items-center gap-6">
+                <a href="https://github.com/Fofric837/Apex-racing-download" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 text-sm text-zinc-400 hover:text-white transition-colors">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" /></svg>
+                    <span>GitHub</span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => { mobileMenu.classList.toggle('hidden'); });
+        mobileMenu.querySelectorAll('a').
